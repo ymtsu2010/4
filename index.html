@@ -1,0 +1,117 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>3D宇宙探索</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+color:white;
+font-family:sans-serif;
+}
+
+#ui{
+position:absolute;
+top:10px;
+left:10px;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+3D宇宙探索 🚀<br>
+WASD 移動 / マウスで視点
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+
+// シーン
+const scene = new THREE.Scene();
+
+
+// カメラ
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+10000
+);
+
+
+// レンダラー
+const renderer = new THREE.WebGLRenderer({antialias:true});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+
+// 星背景
+const starsGeometry = new THREE.BufferGeometry();
+const starVertices=[];
+
+for(let i=0;i<15000;i++){
+
+starVertices.push(
+THREE.MathUtils.randFloatSpread(2000),
+THREE.MathUtils.randFloatSpread(2000),
+THREE.MathUtils.randFloatSpread(2000)
+);
+
+}
+
+starsGeometry.setAttribute(
+"position",
+new THREE.Float32BufferAttribute(starVertices,3)
+);
+
+const starsMaterial = new THREE.PointsMaterial({
+color:0xffffff,
+size:1
+});
+
+const starField = new THREE.Points(starsGeometry,starsMaterial);
+scene.add(starField);
+
+
+// 惑星
+function createPlanet(size,color,x,y,z){
+
+const geo = new THREE.SphereGeometry(size,32,32);
+
+const mat = new THREE.MeshStandardMaterial({
+color:color,
+roughness:0.7,
+metalness:0.1
+});
+
+const planet = new THREE.Mesh(geo,mat);
+
+planet.position.set(x,y,z);
+
+scene.add(planet);
+
+return planet;
+
+}
+
+const planets=[];
+
+for(let i=0;i<12;i++){
+
+planets.push(
+createPlanet(
+10+Math.random()*20,
+new THREE.Color(Math.random(),Math.random(),Math.random()),
+Math.random()*800-400,
+Math.random()*800-400*
+```
